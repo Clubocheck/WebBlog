@@ -1,0 +1,39 @@
+<div th:fragment="header" xmlns:sec="http://www.w3.org/1999/xhtml">
+    <div class="d-flex flex-column flex-md-row align-items-center pb-3 mb-4 border-bottom">
+        <a href="/" class="d-flex align-items-center link-body-emphasis text-decoration-none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="32" class="me-2" viewBox="0 0 118 94" role="img">
+                <title>Dina</title>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M 24.509 0 c -6.733 0 -11.715 5.893 -11.492 12.284 c 0.214 6.14 -0.064 14.092 -2.066 20.577 C 8.943 39.365 5.547 43.485 0 44.014 v 5.972 c 5.547 0.529 8.943 4.649 10.951 11.153 c 2.002 6.485 2.28 14.437 2.066 20.577 C 12.794 88.106 17.776 94 24.51 94 H 93.5 c 6.733 0 11.714 -5.893 11.491 -12.284 c -0.214 -6.14 0.064 -14.092 2.066 -20.577 c 2.009 -6.504 5.396 -10.624 10.943 -11.153 v -5.972 c -5.547 -0.529 -8.934 -4.649 -10.943 -11.153 c -2.002 -6.484 -2.28 -14.437 -2.066 -20.577 C 105.214 5.894 100.233 0 93.5 0 H 24.508 z M 80 57.863 C 80 66.663 73.436 72 62.543 72 H 44 a 2 2 0 0 1 -2 -2 V 24 a 2 2 0 0 1 2 -2 h 18.437 c 9.083 0 15.044 4.92 17.563 12 z v 15.137 z M 51 32 v 30 H 60 c 7.167 0 12 -3 12 -15 c 0 -6 -3 -15 -11 -15 z" fill="currentColor"></path>
+            </svg>
+            <span class="fs-4">Блог</span>
+        </a>
+        <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/">Главная</a>
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/blog-main">Блог</a>
+            <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/blog-main/add">Добавить статью</a>
+            <!-- ЕСЛИ НЕ ЗАЛОГИНЕН -->
+
+            <a sec:authorize="isAnonymous()"
+               class="me-3 py-2 link-body-emphasis text-decoration-none"
+               href="/login">
+
+                Войти
+            </a>
+
+            <!-- ЕСЛИ ЗАЛОГИНЕН -->
+
+            <form sec:authorize="isAuthenticated()"
+                  method="post"
+                  action="/logout"
+                  style="display:inline;">
+
+                <button type="submit"
+                        class="me-3 py-2 border-0 bg-transparent link-body-emphasis text-decoration-none">
+
+                    Выйти
+                </button>
+
+            </form>
+        </nav>
+    </div>
+</div>
